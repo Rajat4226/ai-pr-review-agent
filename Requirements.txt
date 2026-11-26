@@ -1,2 +1,4 @@
 requests
 pytest
+langchain-groq
+python-dotenv
