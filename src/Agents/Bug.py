@@ -1,6 +1,8 @@
 
 from src.LLM import get_llm
 from src.Pr_analyser import analyze_pull_request
+from langchain_core.prompts import ChatPromptTemplate
+from src.schemas.review_schema import BugReviewReport
 
 
 SYSTEM_PROMPT = """
