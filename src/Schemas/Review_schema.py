@@ -148,3 +148,56 @@ class TestingReviewReport(BaseModel):
     limitations: list[str] = Field(
         description="Missing test context and review uncertainties"
     )
+ 
+
+class VerificationDecision(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    finding_id: str = Field(
+        description="ID of the original finding"
+    )
+
+    status: Literal[
+        "accepted",
+        "rejected",
+        "duplicate",
+        "uncertain"
+    ] = Field(
+        description="Verification decision for the finding"
+    )
+
+    verified_severity: Literal[
+        "low", "medium", "high"
+    ] | None = Field(
+        description="Reassessed severity for accepted findings, otherwise null"
+    )
+
+    reason: str = Field(
+        description="Reason behind the verification decision"
+    )
+
+    evidence: str = Field(
+        description="Available evidence supporting the decision"
+    )
+
+    duplicate_of: str | None = Field(
+        description="ID of the accepted finding this duplicates, otherwise null"
+    )
+
+
+class VerificationReport(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    summary: str = Field(
+        description="Summary of the verification process"
+    )
+
+    decisions: list[VerificationDecision] = Field(
+        description="Exactly one decision for every original finding"
+    )
+
+    limitations: list[str] = Field(
+        description="Missing context and verification uncertainties"
+    )

@@ -5,7 +5,7 @@ from langchain_core.messages import AIMessage, ToolMessage
 from src.LLM import get_llm
 from src.Pr_analyser import analyze_pull_request
 
-from src.agents.bug_agent import build_review_context
+from src.Agents.Bug import build_review_context
 from src.tools.github_tools import create_github_tools
 from src.schemas.review_schema import SecurityReviewReport
 
